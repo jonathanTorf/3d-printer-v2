@@ -1,8 +1,8 @@
 #include <AccelStepper.h>
 
-#define EN_PIN   24
-#define STEP_PIN 23
-#define DIR_PIN  22
+#define EN_PIN   42
+#define STEP_PIN 43
+#define DIR_PIN  44
 
 const int ms1 = 39;
 const int ms2 = 40;

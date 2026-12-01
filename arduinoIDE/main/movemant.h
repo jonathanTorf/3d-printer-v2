@@ -8,7 +8,7 @@
 #include <MultiStepper.h>
 
 AccelStepper stepperX(AccelStepper::DRIVER, 23, 22);
-AccelStepper stepperY(AccelStepper::DRIVER, 11, 10);
+AccelStepper stepperY(AccelStepper::DRIVER, 43, 44);
 AccelStepper stepperZ(AccelStepper::DRIVER, 23, 22);
 
 MultiStepper steppers;
