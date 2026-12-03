@@ -8,8 +8,8 @@
 #include <MultiStepper.h>
 
 AccelStepper stepperX(AccelStepper::DRIVER, 23, 22);
-AccelStepper stepperY(AccelStepper::DRIVER, 43, 44);
-AccelStepper stepperZ(AccelStepper::DRIVER, 23, 22);
+AccelStepper stepperY(AccelStepper::DRIVER, 23, 22); //43 44
+AccelStepper stepperZ(AccelStepper::DRIVER, 43, 44);
 
 MultiStepper steppers;
 
@@ -23,7 +23,7 @@ float size = 165;
 
 int maxSpeed = 1000;
 int acceleration = 500;
-int defaultSpeed = 500;
+int defaultSpeed = 400;
 extern const int lsx;
 extern const int lsy;
 extern const int lsz;

@@ -8,7 +8,7 @@
 #include <Wire.h>
 
 const int lsx = 37;
-const int lsy = 33;
+const int lsy = 37;
 const int lsz = 33;
 const int enx = 24;
 const int eny = 7;
@@ -48,7 +48,7 @@ printer::begin() {
   digitalWrite(enz, LOW);
 
   movemantInit();
-  moveToHome("Y");
+  moveToHome("YZ");
   // moveTo(-5, true, 0, false, 0, false, 0, false, 25);
   // moveTo(2.5, true, 0, false, 0, false, 0, false, 25);
 }
