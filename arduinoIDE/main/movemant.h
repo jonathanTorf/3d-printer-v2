@@ -10,12 +10,14 @@
 AccelStepper stepperX(AccelStepper::DRIVER, 23, 22);
 AccelStepper stepperY(AccelStepper::DRIVER, 23, 22); //43 44
 AccelStepper stepperZ(AccelStepper::DRIVER, 43, 44);
+AccelStepper stepperE(AccelStepper::DRIVER, 43, 44);
 
 MultiStepper steppers;
 
 float stmmx = -1750;
 float stmmy = -90;
 float stmmz = 1;
+float stmme = -7;
 
 float size = 165;
 
@@ -29,7 +31,7 @@ extern const int lsy;
 extern const int lsz;
 extern const bool skipHoming;
 
-bool reletiveCords = true;
+bool reletiveCords = false;
 int feedrate = 0;
 
 void movemantInit() {
@@ -49,9 +51,14 @@ void movemantInit() {
   stepperZ.setMaxSpeed(maxSpeed / 2);
   stepperZ.setAcceleration(acceleration / 2);
 
+  stepperE.setSpeed(-defaultSpeed / 2);
+  stepperE.setMaxSpeed(maxSpeed / 2);
+  stepperE.setAcceleration(acceleration / 2);
+
   steppers.addStepper(stepperX);
   steppers.addStepper(stepperY);
   steppers.addStepper(stepperZ);
+  steppers.addStepper(stepperE);
 }
 
 void moveToHome(String axis = "XYZ") {
@@ -132,18 +139,26 @@ void moveTo(float xPos, bool moveX, float yPos, bool moveY, float zPos, bool mov
   Serial.print(" At feedrate: ");
   Serial.println(F);
 
-  long positions[2];
+  long positions[4];
   if (reletiveCords) {
     if (moveX) positions[0] = xPos * stmmx + stepperX.currentPosition();
     else positions[0] = stepperX.currentPosition();
     if (moveY) positions[1] = yPos * stmmy + stepperY.currentPosition();
     else positions[1] = stepperY.currentPosition();
+    if (moveZ) positions[2] = zPos * stmmz + stepperZ.currentPosition();
+    else positions[2] = stepperZ.currentPosition();
+    if (moveE) positions[3] = ePos * stmme + stepperE.currentPosition();
+    else positions[3] = stepperE.currentPosition();
   }
   else {
     if (moveX) positions[0] = (xPos - size / 2) * stmmx;
     else positions[0] = stepperX.currentPosition();
     if (moveY) positions[1] = (yPos - size / 2) * stmmy;
     else positions[1] = stepperY.currentPosition();
+    if (moveZ) positions[2] = (zPos - size / 2) * stmmz;
+    else positions[2] = stepperZ.currentPosition();
+    if (moveE) positions[3] = ePos * stmme;
+    else positions[3] = stepperE.currentPosition();
   }
 
   if (positions[0] > 0 || positions[1] < 0 || F == -1) {
@@ -153,6 +168,8 @@ void moveTo(float xPos, bool moveX, float yPos, bool moveY, float zPos, bool mov
 
   float dx = abs(stepperX.targetPosition() - positions[0]);
   float dy = abs(stepperY.targetPosition() - positions[1]);
+  float dz = abs(stepperZ.targetPosition() - positions[2]);
+  float de = abs(stepperE.targetPosition() - positions[3]);
 
   float dist = sqrt(dx * dx + dy * dy);
 
@@ -160,18 +177,24 @@ void moveTo(float xPos, bool moveX, float yPos, bool moveY, float zPos, bool mov
 
   float speedX = totalSpeed * (dx / dist);
   float speedY = totalSpeed * (dy / dist);
+  float speedZ = totalSpeed * (dz / dist);
+  float speedE = totalSpeed * (de / dist);
 
-  stepperX.setMaxSpeed(speedX);
-  stepperY.setMaxSpeed(speedY);
+  stepperX.setSpeed(speedX);
+  stepperY.setSpeed(speedY);
+  stepperZ.setSpeed(speedZ);
+  stepperE.setSpeed(speedE);
   //if (maxStepSpeed <= 0) return;
 
   steppers.moveTo(positions);
 
-  while (stepperX.distanceToGo() != 0 || stepperY.distanceToGo() != 0) {
-    steppers.run();
+  stepperE.moveTo(positions[3]);
+  while (stepperX.distanceToGo() != 0 || stepperY.distanceToGo() != 0 || stepperE.distanceToGo() != 0) {
+    steppers.runSpeedToPosition();
   }
 
   //if (addDelay) delay(50);
+  Serial.println("Moving done");
 }
 
 #endif

@@ -48,8 +48,11 @@ printer::begin() {
   digitalWrite(enz, LOW);
 
   movemantInit();
-  moveToHome("YZ");
-  // moveTo(-5, true, 0, false, 0, false, 0, false, 25);
+  moveToHome("");
+  delay(1000);
+  moveTo(0, false, 0, false, 0, false, -200, true, 400);
+  delay(1000);
+  moveTo(0, false, 10, false, 10, false, 0, true, 1800);
   // moveTo(2.5, true, 0, false, 0, false, 0, false, 25);
 }
 
