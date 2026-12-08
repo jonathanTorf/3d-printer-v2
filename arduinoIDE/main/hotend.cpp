@@ -1,6 +1,8 @@
 #include "Arduino.h"
 #include "hotend.h"
 
+extern const bool disableHotEnd;
+
 hotend::hotend(int hep, int tp) {
   hotendPin = hep;
   thermistorPin = tp;
@@ -18,6 +20,7 @@ float hotend::getTemp() {
 }
 
 void hotend::updatePID(int sp) {
+  if (disableHotEnd) return;
   float currantTime = millis() / 1000.0;
   float currantTemp = getTemp();
   float error = sp - currantTemp;
@@ -68,6 +71,7 @@ void hotend::updatePID(int sp) {
 }
 
 void hotend::waitForTemp(int temp) {
+  if (disableHotEnd) return;
   int currantTemp = getTemp();
   int lastTemp = 0;
 

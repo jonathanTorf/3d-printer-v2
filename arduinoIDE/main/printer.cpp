@@ -19,6 +19,7 @@ const int ms2 = 40;
 const int ms3 = 41;
 
 const bool skipHoming = false;
+const bool disableHotEnd = true;
 bool printing = true;
 
 sdCard sdc(53);

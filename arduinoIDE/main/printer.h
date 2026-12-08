@@ -28,5 +28,6 @@ extern const int ms3;
 
 extern bool printing;
 extern const bool skipHoming;
+extern const bool disableHotEnd;
 
 #endif
