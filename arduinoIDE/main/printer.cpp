@@ -7,12 +7,13 @@
 #include "hotend.h"
 #include <Wire.h>
 
-const int lsx = 37;
-const int lsy = 37;
-const int lsz = 33;
+const int lsx = 10;
+const int lsy = 11;
+const int lsz = 12;
+
 const int enx = 24;
-const int eny = 7;
-const int enz;
+const int eny = 45;
+const int enz = 26;
 
 const int ms1 = 39;
 const int ms2 = 40;

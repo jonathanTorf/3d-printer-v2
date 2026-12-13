@@ -188,10 +188,12 @@ void executeGCline(const char* path, int lineNum) {
 
       //extruder fixed cords
       case 82:
+        reletiveCordsEx = false;
         break;
 
       //extruder offset cords
       case 83:
+        reletiveCordsEx = true;
         break;
 
       case 18:

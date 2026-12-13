@@ -8,8 +8,8 @@
 #include <MultiStepper.h>
 
 AccelStepper stepperX(AccelStepper::DRIVER, 23, 22);
-AccelStepper stepperY(AccelStepper::DRIVER, 23, 22); //43 44
-AccelStepper stepperZ(AccelStepper::DRIVER, 43, 44);
+AccelStepper stepperY(AccelStepper::DRIVER, 46, 47);
+AccelStepper stepperZ(AccelStepper::DRIVER, 27, 25);
 AccelStepper stepperE(AccelStepper::DRIVER, 43, 44);
 
 MultiStepper steppers;
@@ -32,6 +32,7 @@ extern const int lsz;
 extern const bool skipHoming;
 
 bool reletiveCords = false;
+bool reletiveCordsEx = false;
 int feedrate = 0;
 
 void movemantInit() {
@@ -147,8 +148,6 @@ void moveTo(float xPos, bool moveX, float yPos, bool moveY, float zPos, bool mov
     else positions[1] = stepperY.currentPosition();
     if (moveZ) positions[2] = zPos * stmmz + stepperZ.currentPosition();
     else positions[2] = stepperZ.currentPosition();
-    if (moveE) positions[3] = ePos * stmme + stepperE.currentPosition();
-    else positions[3] = stepperE.currentPosition();
   }
   else {
     if (moveX) positions[0] = (xPos - size / 2) * stmmx;
@@ -157,8 +156,15 @@ void moveTo(float xPos, bool moveX, float yPos, bool moveY, float zPos, bool mov
     else positions[1] = stepperY.currentPosition();
     if (moveZ) positions[2] = (zPos - size / 2) * stmmz;
     else positions[2] = stepperZ.currentPosition();
+  }
+
+  if (reletiveCordsEx) {
+    if (moveE) positions[3] = ePos * stmme + stepperE.currentPosition();
+      else positions[3] = stepperE.currentPosition();
+  }
+  else {
     if (moveE) positions[3] = ePos * stmme;
-    else positions[3] = stepperE.currentPosition();
+      else positions[3] = stepperE.currentPosition();
   }
 
   if (positions[0] > 0 || positions[1] < 0 || F == -1) {
