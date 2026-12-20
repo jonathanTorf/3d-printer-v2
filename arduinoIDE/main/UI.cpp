@@ -65,5 +65,7 @@ int UI::selectFrom(String *options, int totalOptions, bool verticalSelect = true
 
 UI::printB(char* text) {
   lcd.setCursor(0, 1);
+  lcd.print("                ");
+  lcd.setCursor(0, 1);
   lcd.print(text);
 }

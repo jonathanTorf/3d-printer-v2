@@ -9,8 +9,8 @@ void setup() {
   printer.begin();
   // printer.selectFunction();
 
-  delay(5000);
-  hotend.waitForTemp(30);
+  // delay(5000);
+  // hotend.waitForTemp(30);
 }
 
 void loop() {

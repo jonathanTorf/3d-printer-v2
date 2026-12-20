@@ -105,6 +105,7 @@ void hotend::waitForTemp(int temp) {
       heui.printB(P);
     }
   }
+  heui.printB("");
   Serial.print("Target temp acheaved, target: ");
   Serial.print(temp);
   Serial.print(", currant: ");
