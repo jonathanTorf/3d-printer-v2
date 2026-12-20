@@ -12,7 +12,7 @@ float posX, posY, posZ, posE;
 int F = 1000;
 
 float getGcVal(int start, String line) {
-  String value = "";
+  String value = "0";
 
   // Find start of number
   while (start < line.length()) {
@@ -40,11 +40,11 @@ void gcMove(String line, int g) {
   bool my = false;
   bool mz = false;
   bool me = false;
-  int X = line.indexOf("X");
-  int Y = line.indexOf("Y");
-  int Z = line.indexOf("Z");
-  int E = line.indexOf("E");
-  int F = line.indexOf("F");
+  float X = line.indexOf("X");
+  float Y = line.indexOf("Y");
+  float Z = line.indexOf("Z");
+  float E = line.indexOf("E");
+  float F = line.indexOf("F");
 
   if (X != -1) {
     X = getGcVal(X + 1, line);
@@ -56,11 +56,11 @@ void gcMove(String line, int g) {
   }
   if (Z != -1) {
     Z = getGcVal(Z + 1, line);
-    //mz = true;
+    mz = true;
   }
   if (E != -1) {
     E = getGcVal(E + 1, line);
-    //me = true;
+    me = true;
   }
   if (F != -1) {
     F = getGcVal(F + 1, line);
@@ -75,7 +75,7 @@ void executeGCline(const char* path, int lineNum) {
   String line = sdc.readLine(path, lineNum);
   Serial.println("");
   Serial.print("Exexuting line: ''");
-  Serial.print(line + 1);
+  Serial.print(line);
   Serial.print("'' as line: ");
   Serial.println(lineNum);
 
@@ -95,7 +95,6 @@ void executeGCline(const char* path, int lineNum) {
   }
 
   int gIdx = line.indexOf("G");
-  
   if (gIdx != -1) {
     float g = getGcVal(gIdx, line);
 
@@ -141,8 +140,11 @@ void executeGCline(const char* path, int lineNum) {
     return;
   }
 
-  if (line.indexOf("M") != -1) {
-    int m = line[line.indexOf("M") + 1];
+  int mIdx = line.indexOf("M");
+  if (mIdx != -1) {
+    // int m = line[line.indexOf("M") + 1];
+    int m = getGcVal(gIdx + 1, line);
+    // Serial.println(m);
 
     switch (m) {
       //stop program
@@ -173,7 +175,9 @@ void executeGCline(const char* path, int lineNum) {
       case 104: {
         int tprs = line.indexOf("S");
         float hotendTargetTemp = getGcVal(tprs, line);
-        Serial.println("Setting hotend temp");
+        Serial.print("Setting hotend temp: ");
+        Serial.println(hotendTargetTemp);
+        HE.waitForTemp(hotendTargetTemp);
         break;
       }
 
@@ -202,6 +206,9 @@ void executeGCline(const char* path, int lineNum) {
         digitalWrite(eny, HIGH);
         digitalWrite(enz, HIGH);
         break;
+
+      default:
+        Serial.println("Unknown command(M)");
     }
 
     return;

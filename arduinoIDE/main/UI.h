@@ -12,6 +12,7 @@ class UI {
     begin();
     printFunction(int func);
     int selectFrom(String *options, int totalOptions, bool verticalSelect = true);
+    printB(char* text);
 };
 
 #endif

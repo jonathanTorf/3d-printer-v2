@@ -17,7 +17,7 @@ MultiStepper steppers;
 float stmmx = -1750;
 float stmmy = -90;
 float stmmz = 1;
-float stmme = -7;
+float stmme = 70;
 
 float size = 165;
 
@@ -72,7 +72,10 @@ void moveToHome(String axis = "XYZ") {
   if (homeY) Serial.print(" Y");
   if (homeZ) Serial.print(" Z");
   Serial.println("...");
-  if (skipHoming) return;
+  if (skipHoming) {
+    Serial.println("Homeing skipped...");
+    return;
+  }
   stepperX.setSpeed(defaultSpeed * stmmx);
   stepperY.setSpeed(defaultSpeed * stmmy);
   stepperZ.setSpeed(defaultSpeed * stmmz);

@@ -9,12 +9,12 @@ void setup() {
   printer.begin();
   // printer.selectFunction();
 
-  // hotend.waitForTemp(45);
+  delay(5000);
+  hotend.waitForTemp(30);
 }
 
 void loop() {
-  // hotend.updatePID(80);
-  //Serial.println(hotend.getTemp());
-  // Serial.println(digitalRead(33));
+  // hotend.updatePID(45);
+  // Serial.println(hotend.getTemp());
   delay(100);
 }

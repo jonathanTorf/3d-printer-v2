@@ -62,3 +62,8 @@ int UI::selectFrom(String *options, int totalOptions, bool verticalSelect = true
         delay(50);
     }
 }
+
+UI::printB(char* text) {
+  lcd.setCursor(0, 1);
+  lcd.print(text);
+}

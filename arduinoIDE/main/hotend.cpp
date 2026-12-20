@@ -1,7 +1,21 @@
 #include "Arduino.h"
 #include "hotend.h"
+#include "UI.h"
 
 extern const bool disableHotEnd;
+
+const float ADC_REFERENCE_VOLTAGE = 5.0;
+const float ADC_MAX_VALUE = 1023.0;
+
+const float FIXED_RESISTOR = 4700.0;
+const float THERMISTOR_NOMINAL = 100000.0;
+const float THERMISTOR_BETA = 3950.0;
+const float NOMINAL_TEMPERATURE = 298.15;
+
+const int minTemp = 10;
+const int maxTemp = 200;
+
+UI heui;
 
 hotend::hotend(int hep, int tp) {
   hotendPin = hep;
@@ -12,11 +26,11 @@ hotend::hotend(int hep, int tp) {
 
 float hotend::getTemp() {
     int adc = analogRead(thermistorPin);
-    float voltage = adc * 5.0 / 1023.0;
-    float resistance = 100000.0 * voltage / (5.0 - voltage);
-    float temperatureK = 1.0 / (1.0 / 298.15 + log(resistance / 100000.0) / 3950.0);
+    float voltage = adc * ADC_REFERENCE_VOLTAGE / ADC_MAX_VALUE;
+    float resistance = FIXED_RESISTOR * voltage / (ADC_REFERENCE_VOLTAGE - voltage);
+    float temperatureK = 1.0 / (1.0 / NOMINAL_TEMPERATURE + log(resistance / THERMISTOR_NOMINAL) / THERMISTOR_BETA);
     float temperatureC = temperatureK - 273.15;
-    return(temperatureC);
+    return temperatureC;
 }
 
 void hotend::updatePID(int sp) {
@@ -72,7 +86,7 @@ void hotend::updatePID(int sp) {
 
 void hotend::waitForTemp(int temp) {
   if (disableHotEnd) return;
-  int currantTemp = getTemp();
+  float currantTemp = getTemp();
   int lastTemp = 0;
 
   Serial.print("Waiting for temp: ");
@@ -80,9 +94,15 @@ void hotend::waitForTemp(int temp) {
   for (int i = 0; i < 1; i++) { //repeat twise to account for the overshoot and end on a more stable state
     while (true) {
       currantTemp = getTemp();
-      if ((int)currantTemp == (int)lastTemp && currantTemp == temp) break;
+      if ((int)currantTemp == (int)lastTemp && (int)currantTemp == (int)temp) break;
       updatePID(temp);
       lastTemp = currantTemp;
+
+      char tempStr[7];
+      char P[17];
+      dtostrf(currantTemp, 1, 1, tempStr);
+      snprintf(P, sizeof(P), "HE: %s/%d", tempStr, temp);
+      heui.printB(P);
     }
   }
   Serial.print("Target temp acheaved, target: ");

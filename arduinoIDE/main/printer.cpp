@@ -19,8 +19,8 @@ const int ms1 = 39;
 const int ms2 = 40;
 const int ms3 = 41;
 
-const bool skipHoming = false;
-const bool disableHotEnd = true;
+const bool skipHoming = true;
+const bool disableHotEnd = false;
 bool printing = true;
 
 sdCard sdc(53);
@@ -41,8 +41,8 @@ printer::begin() {
   pinMode(lsy, INPUT_PULLUP);
   pinMode(lsz, INPUT_PULLUP);
   pinMode(enx, OUTPUT);
-  pinMode(11, OUTPUT);
-  pinMode(10, OUTPUT);
+  // pinMode(11, OUTPUT);
+  // pinMode(10, OUTPUT);
   pinMode(eny, OUTPUT);
   pinMode(enz, OUTPUT);
   digitalWrite(enx, LOW);
@@ -51,10 +51,10 @@ printer::begin() {
 
   movemantInit();
   moveToHome("");
-  delay(1000);
-  moveTo(0, false, 0, false, 0, false, -200, true, 400);
-  delay(1000);
-  moveTo(0, false, 10, false, 10, false, 0, true, 1800);
+  // delay(5000);
+  // moveTo(0, false, 0, false, 0, false, -200, true, 400);
+  // delay(1000);
+  // moveTo(0, false, 10, false, 10, false, 0, true, 1800);
   // moveTo(2.5, true, 0, false, 0, false, 0, false, 25);
 }
 
