@@ -4,7 +4,7 @@
 class joystick {
   private:
     int base = 480;
-    int th = 100;
+    int th = 150;
     int xMult = 1;
     int yMult = -1;
 

@@ -7,7 +7,7 @@ hotend hotend(13, A4);
 void setup() {
   Serial.begin(9600);
   printer.begin();
-  // printer.selectFunction();
+  printer.selectFunction();
 
   // delay(5000);
   // hotend.waitForTemp(30);

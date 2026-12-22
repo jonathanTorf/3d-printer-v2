@@ -21,7 +21,7 @@ UI::begin() {
   lcd.clear();
   lcd.print("3D printer-V2");
   lcd.setCursor(0, 1);
-  lcd.print("[>]select func");
+  // lcd.print("[>]select func");
 }
 
 UI::printFunction(int func) {

@@ -77,7 +77,7 @@ void executeGCline(const char* path, int lineNum) {
   Serial.print("Exexuting line: ''");
   Serial.print(line);
   Serial.print("'' as line: ");
-  Serial.println(lineNum);
+  Serial.println(lineNum + 1);
 
   //remove commants.
   int bracketPos = line.indexOf("(");
@@ -121,7 +121,7 @@ void executeGCline(const char* path, int lineNum) {
 
       //return to home
       case 28:
-        moveToHome();
+        moveToHome("XYZ");
         break;
 
       //fixed point/absolute cords

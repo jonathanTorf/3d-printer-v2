@@ -15,17 +15,17 @@ AccelStepper stepperE(AccelStepper::DRIVER, 43, 44);
 MultiStepper steppers;
 
 float stmmx = -85;
-float stmmy = -90;
-float stmmz = 90;
+float stmmy = 85;
+float stmmz = -90;
 float stmme = 70;
 
-float size = 165;
+float size = 150;
 
 #include "printer.h"
 
 int maxSpeed = 1000;
 int acceleration = 500;
-int defaultSpeed = 400;
+int defaultSpeed = 300;
 extern const int lsx;
 extern const int lsy;
 extern const int lsz;
@@ -79,8 +79,8 @@ void moveToHome(String axis = "XYZ") {
     return;
   }
   stepperX.setSpeed(defaultSpeed * stmmx);
-  stepperY.setSpeed(defaultSpeed * stmmy);
-  stepperZ.setSpeed(defaultSpeed * stmmz);
+  stepperY.setSpeed(-defaultSpeed * stmmy);
+  stepperZ.setSpeed(-defaultSpeed * stmmz);
 
   bool reachedX = !homeX;
   bool reachedY = !homeY;
@@ -143,7 +143,9 @@ void moveTo(float xPos, bool moveX, float yPos, bool moveY, float zPos, bool mov
     Serial.print(ePos);
   }
   Serial.print(" At feedrate: ");
-  Serial.println(F);
+  Serial.print(F);
+  Serial.print(" with reletiveCords: ");
+  Serial.println(reletiveCords);
 
   long positions[4];
   if (reletiveCords) {
@@ -155,11 +157,16 @@ void moveTo(float xPos, bool moveX, float yPos, bool moveY, float zPos, bool mov
     else positions[2] = stepperZ.currentPosition();
   }
   else {
+    if (moveX > size / 2 || moveX < -size / 2 || moveY > size / 2 || moveY < -size / 2) {
+      Serial.println("Movemant set to outside of range(moveS), terminating command.");
+      return;
+    }
+
     if (moveX) positions[0] = (xPos - size / 2) * stmmx;
     else positions[0] = stepperX.currentPosition();
-    if (moveY) positions[1] = (yPos - size / 2) * stmmy;
+    if (moveY) positions[1] = (yPos + size / 2) * stmmy;
     else positions[1] = stepperY.currentPosition();
-    if (moveZ) positions[2] = (zPos - size / 2) * stmmz;
+    if (moveZ) positions[2] = zPos * stmmz;
     else positions[2] = stepperZ.currentPosition();
   }
 
@@ -172,10 +179,15 @@ void moveTo(float xPos, bool moveX, float yPos, bool moveY, float zPos, bool mov
       else positions[3] = stepperE.currentPosition();
   }
 
-  if (positions[0] < 0 || positions[1] < 0 || F == -1) {
-    Serial.println("Movemant set to outside of range, terminating command.");
+  /*if (positions[0] < 0 || positions[1] < 0 || F == -1) {
+    Serial.print("Movemant set to outside of range, terminating command: X: ");
+    Serial.print(positions[0]);
+    Serial.print(" Y: ");
+    Serial.println(positions[1]);
+
+    printing = false;
     return;
-  }
+  }*/
 
   float dx = abs(stepperX.targetPosition() - positions[0]);
   float dy = abs(stepperY.targetPosition() - positions[1]);

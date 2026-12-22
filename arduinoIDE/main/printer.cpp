@@ -20,7 +20,7 @@ const int ms2 = 40;
 const int ms3 = 41;
 
 const bool skipHoming = false;
-const bool disableHotEnd = false;
+const bool disableHotEnd = true;
 bool printing = true;
 
 sdCard sdc(53);
@@ -31,6 +31,7 @@ hotend HE(13, A4);
 printer::printer() {}
 
 printer::begin() {
+  Serial.println("");
   Serial.println("program starting");
 
   sdc.begin();
@@ -50,13 +51,15 @@ printer::begin() {
   digitalWrite(enz, LOW);
 
   movemantInit();
-  delay(5000);
-  moveToHome("XYZ");
   delay(2500);
-  moveTo(0, true, 0, true, 0, true, 0, false, 400);
+  moveToHome("XYZ");
+  delay(1000);
+  moveTo(0, true, 0, true, 10, true, 0, false, 500);
   // delay(1000);
   // moveTo(0, false, -10, true, 0, false, 0, false, 1000);
   // moveTo(2.5, false, 0, true, 0, false, 0, false, 25);
+
+  ui.printB("[>]select func");
 }
 
 printer::selectFunction() {
@@ -195,7 +198,7 @@ printer::print() {
     Serial.print("%");
 
     if (l != 1) executeGCline(path, l);  //the second line in gcode files is a preview image
-    delay(10);
+    delay(5);
   }
   moveToHome();
   lcd.setCursor(0, 0);
