@@ -51,12 +51,12 @@ printer::begin() {
 
   movemantInit();
   delay(5000);
-  moveToHome("");
-  delay(5000);
-  // moveTo(0, false, 0, false, 0, false, 0, true, 400);
+  moveToHome("XYZ");
+  delay(2500);
+  moveTo(0, true, 0, true, 0, true, 0, false, 400);
   // delay(1000);
-  moveTo(0, true, -10, false, 0, false, 0, false, 1800);
-  // moveTo(2.5, true, 0, false, 0, false, 0, false, 25);
+  // moveTo(0, false, -10, true, 0, false, 0, false, 1000);
+  // moveTo(2.5, false, 0, true, 0, false, 0, false, 25);
 }
 
 printer::selectFunction() {

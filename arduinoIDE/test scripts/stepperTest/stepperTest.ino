@@ -1,6 +1,6 @@
 #include <AccelStepper.h>
 
-#define EN_PIN   42
+#define EN_PIN   24
 #define STEP_PIN 43
 #define DIR_PIN  44
 
@@ -8,7 +8,7 @@ const int ms1 = 39;
 const int ms2 = 40;
 const int ms3 = 41;
 
-AccelStepper stepper(AccelStepper::DRIVER, STEP_PIN, DIR_PIN);
+AccelStepper stepper(AccelStepper::DRIVER, 23, 22);
 
 void setup()
 {
@@ -21,7 +21,7 @@ void setup()
     digitalWrite(EN_PIN, LOW);
 
     stepper.setMaxSpeed(2000);
-    stepper.setSpeed(-100);
+    stepper.setSpeed(-1000);
 
     delay(3000);
 }

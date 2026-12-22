@@ -14,9 +14,9 @@ AccelStepper stepperE(AccelStepper::DRIVER, 43, 44);
 
 MultiStepper steppers;
 
-float stmmx = -175;
+float stmmx = -85;
 float stmmy = -90;
-float stmmz = 1;
+float stmmz = 90;
 float stmme = 70;
 
 float size = 165;
@@ -36,7 +36,7 @@ bool reletiveCordsEx = false;
 int feedrate = 0;
 
 void movemantInit() {
-  digitalWrite(ms1, HIGH);
+  digitalWrite(ms1, LOW);
   digitalWrite(ms2, LOW);
   digitalWrite(ms3, LOW);
 
@@ -195,10 +195,10 @@ void moveTo(float xPos, bool moveX, float yPos, bool moveY, float zPos, bool mov
   stepperY.setSpeed(speedY);
   stepperZ.setSpeed(speedZ);
   stepperE.setSpeed(speedE);
-  //if (maxStepSpeed <= 0) return;
 
   steppers.moveTo(positions);
 
+  stepperZ.moveTo(positions[2]);
   stepperE.moveTo(positions[3]);
   while (stepperX.distanceToGo() != 0 || stepperY.distanceToGo() != 0 || stepperE.distanceToGo() != 0) {
     steppers.runSpeedToPosition();
