@@ -16,5 +16,11 @@ void setup() {
 void loop() {
   // hotend.updatePID(45);
   // Serial.println(hotend.getTemp());
-  delay(100);
+  if (false) {
+    Serial.print("Limit swithes: ");
+    Serial.print(digitalRead(lsx));
+    Serial.print(digitalRead(lsy));
+    Serial.println(digitalRead(lsz));
+  }
+  delay(250);
 }

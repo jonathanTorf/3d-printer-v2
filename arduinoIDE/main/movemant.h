@@ -14,7 +14,7 @@ AccelStepper stepperE(AccelStepper::DRIVER, 43, 44);
 
 MultiStepper steppers;
 
-float stmmx = -1750;
+float stmmx = -175;
 float stmmy = -90;
 float stmmz = 1;
 float stmme = 70;
@@ -44,7 +44,7 @@ void movemantInit() {
   stepperX.setMaxSpeed(maxSpeed);
   stepperX.setAcceleration(acceleration);
 
-  stepperY.setSpeed(-defaultSpeed);
+  stepperY.setSpeed(defaultSpeed);
   stepperY.setMaxSpeed(maxSpeed);
   stepperY.setAcceleration(acceleration);
 
@@ -60,6 +60,8 @@ void movemantInit() {
   steppers.addStepper(stepperY);
   steppers.addStepper(stepperZ);
   steppers.addStepper(stepperE);
+
+  // pinMode(22, OUTPUT);
 }
 
 void moveToHome(String axis = "XYZ") {
@@ -170,7 +172,7 @@ void moveTo(float xPos, bool moveX, float yPos, bool moveY, float zPos, bool mov
       else positions[3] = stepperE.currentPosition();
   }
 
-  if (positions[0] > 0 || positions[1] < 0 || F == -1) {
+  if (positions[0] < 0 || positions[1] < 0 || F == -1) {
     Serial.println("Movemant set to outside of range, terminating command.");
     return;
   }

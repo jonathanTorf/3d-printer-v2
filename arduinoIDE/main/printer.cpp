@@ -19,7 +19,7 @@ const int ms1 = 39;
 const int ms2 = 40;
 const int ms3 = 41;
 
-const bool skipHoming = true;
+const bool skipHoming = false;
 const bool disableHotEnd = false;
 bool printing = true;
 
@@ -50,11 +50,12 @@ printer::begin() {
   digitalWrite(enz, LOW);
 
   movemantInit();
+  delay(5000);
   moveToHome("");
-  // delay(5000);
-  // moveTo(0, false, 0, false, 0, false, -200, true, 400);
+  delay(5000);
+  // moveTo(0, false, 0, false, 0, false, 0, true, 400);
   // delay(1000);
-  // moveTo(0, false, 10, false, 10, false, 0, true, 1800);
+  moveTo(0, true, -10, false, 0, false, 0, false, 1800);
   // moveTo(2.5, true, 0, false, 0, false, 0, false, 25);
 }
 
