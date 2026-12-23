@@ -2,5 +2,5 @@
 
 [Oshwlab](https://oshwlab.com/jonatan_t/stepper-motor-to-driver-board_2)
 
-[Showcase video](https://youtu.be/BTVg7voFzN0)
+[Showcase video(16/5/26)](https://youtu.be/BTVg7voFzN0)
 
