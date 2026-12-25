@@ -7,14 +7,14 @@ hotend hotend(13, A4);
 void setup() {
   Serial.begin(9600);
   printer.begin();
-  printer.selectFunction();
 
   // delay(5000);
   // hotend.waitForTemp(30);
 }
 
 void loop() {
-  // hotend.updatePID(45);
+  printer.selectFunction();
+  // hotend.updatePID(190);
   // Serial.println(hotend.getTemp());
   if (false) {
     Serial.print("Limit swithes: ");
@@ -22,5 +22,5 @@ void loop() {
     Serial.print(digitalRead(lsy));
     Serial.println(digitalRead(lsz));
   }
-  delay(250);
+  delay(100);
 }

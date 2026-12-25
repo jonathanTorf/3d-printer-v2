@@ -54,15 +54,14 @@ printer::begin() {
   delay(2500);
   moveToHome("XYZ");
   delay(1000);
-  moveTo(0, true, 0, true, 10, true, 0, false, 500);
+  if (!skipHoming) moveTo(0, true, 0, true, 5, true, 0, false, 500);
   // delay(1000);
   // moveTo(0, false, -10, true, 0, false, 0, false, 1000);
   // moveTo(2.5, false, 0, true, 0, false, 0, false, 25);
-
-  ui.printB("[>]select func");
 }
 
 printer::selectFunction() {
+  ui.printB("[>]select func");
   int func = -1;
   while (jStick.getDirX() != 1) {
     delay(100);
@@ -96,9 +95,16 @@ printer::selectFunction() {
     case 2:
       lcd.setCursor(0, 0);
       lcd.print("Select axsis:");
-      String axis[] = { "X: [>]slt [<]ext", "Y: [>]slt [<]ext", "Z: [>]slt [<]ext" };
-      int axisIndex = ui.selectFrom(axis, 3);
-
+      String axis[] = { "X: [>]slt [<]ext", "Y: [>]slt [<]ext", "Z: [>]slt [<]ext", "E: [>]slt [<]ext" };
+      int axisIndex = ui.selectFrom(axis, 4);
+      Serial.print("Axis selected: ");
+      Serial.println(axisIndex);
+      reletiveCords = true;
+      reletiveCordsEx = true;
+      if (axisIndex == 0) moveTo(10, true, 10, false, 10, false, 10, false, 1000);
+      if (axisIndex == 1) moveTo(10, false, 10, true, 10, false, 10, false, 1000);
+      if (axisIndex == 2) moveTo(10, false, 10, false, 10, true, 10, false, 1000);
+      if (axisIndex == 3) moveTo(10, false, 10, false, 10, false, 10, true, 1000);
       break;
   }
 }

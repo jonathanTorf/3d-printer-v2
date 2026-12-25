@@ -94,7 +94,8 @@ void hotend::waitForTemp(int temp) {
   for (int i = 0; i < 1; i++) { //repeat twise to account for the overshoot and end on a more stable state
     while (true) {
       currantTemp = getTemp();
-      if ((int)currantTemp == (int)lastTemp && (int)currantTemp == (int)temp) break;
+      if (temp <= 0 && currantTemp <= 30) break;
+      if ((int)currantTemp == (int)lastTemp && ((int)currantTemp == (int)temp - 1 || (int)currantTemp == (int)temp)) break;
       updatePID(temp);
       lastTemp = currantTemp;
 
