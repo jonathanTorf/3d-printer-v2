@@ -17,7 +17,7 @@ MultiStepper steppers;
 float stmmx = 60;
 float stmmy = 60;
 float stmmz = -200;
-float stmme = -60;
+float stmme = 60;
 
 float size = 150;
 
