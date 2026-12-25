@@ -53,8 +53,9 @@ printer::begin() {
   movemantInit();
   delay(2500);
   moveToHome("XYZ");
-  delay(1000);
-  if (!skipHoming) moveTo(0, true, 0, true, 5, true, 0, false, 500);
+  delay(250);
+  if (!skipHoming) moveTo(10, true, 10, true, 5, true, 0, false, 500);
+  reletiveCords = false;
   // delay(1000);
   // moveTo(0, false, -10, true, 0, false, 0, false, 1000);
   // moveTo(2.5, false, 0, true, 0, false, 0, false, 25);
@@ -172,6 +173,7 @@ printer::selectPath() {
       lcd.print("                ");
       lcd.setCursor(0, 1);
       lcd.print(outFiles[fileNum]);
+      if (jStick.getDirX() == -1) return;
       while (jStick.getDirY() != 0) delay(100);
     }
 

@@ -14,10 +14,10 @@ AccelStepper stepperE(AccelStepper::DRIVER, 43, 44);
 
 MultiStepper steppers;
 
-float stmmx = -85;
-float stmmy = 85;
-float stmmz = -90;
-float stmme = -70;
+float stmmx = 60;
+float stmmy = 60;
+float stmmz = -200;
+float stmme = -60;
 
 float size = 150;
 
@@ -31,7 +31,7 @@ extern const int lsy;
 extern const int lsz;
 extern const bool skipHoming;
 
-bool reletiveCords = false;
+bool reletiveCords = true;
 bool reletiveCordsEx = false;
 int feedrate = 0;
 
@@ -78,7 +78,7 @@ void moveToHome(String axis = "XYZ") {
     Serial.println("Homeing skipped...");
     return;
   }
-  stepperX.setSpeed(defaultSpeed * stmmx);
+  stepperX.setSpeed(-defaultSpeed * stmmx);
   stepperY.setSpeed(-defaultSpeed * stmmy);
   stepperZ.setSpeed(-defaultSpeed * stmmz);
 
@@ -97,7 +97,7 @@ void moveToHome(String axis = "XYZ") {
 
     if (reachedX && reachedY && reachedZ) break;
   }
-  stepperX.setSpeed(defaultSpeed);
+  stepperX.setSpeed(defaultSpeed * stmmx / 2);
   stepperY.setSpeed(defaultSpeed);
   stepperZ.setSpeed(-defaultSpeed);
   reachedX = homeX;
@@ -162,7 +162,7 @@ void moveTo(float xPos, bool moveX, float yPos, bool moveY, float zPos, bool mov
       return;
     }
 
-    if (moveX) positions[0] = (xPos - size / 2) * stmmx;
+    if (moveX) positions[0] = (xPos + size / 2) * stmmx;
     else positions[0] = stepperX.currentPosition();
     if (moveY) positions[1] = (yPos + size / 2) * stmmy;
     else positions[1] = stepperY.currentPosition();
@@ -212,7 +212,7 @@ void moveTo(float xPos, bool moveX, float yPos, bool moveY, float zPos, bool mov
 
   stepperZ.moveTo(positions[2]);
   stepperE.moveTo(positions[3]);
-  while (stepperX.distanceToGo() != 0 || stepperY.distanceToGo() != 0 || stepperE.distanceToGo() != 0) {
+  while (stepperX.distanceToGo() != 0 || stepperY.distanceToGo() != 0 || stepperZ.distanceToGo() != 0 || stepperE.distanceToGo() != 0) {
     steppers.runSpeedToPosition();
   }
 
