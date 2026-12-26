@@ -50,11 +50,14 @@ printer::begin() {
   digitalWrite(eny, LOW);
   digitalWrite(enz, LOW);
 
-  movemantInit();
-  delay(2500);
-  moveToHome("XYZ");
-  delay(250);
-  if (!skipHoming) moveTo(10, true, 10, true, 5, true, 0, false, 500);
+  if (jStick.getDirY() == -1) Serial.println("Initial homeing skiped");
+  else {
+    movemantInit();
+    delay(2500);
+    moveToHome("XYZ");
+    delay(250);
+    if (!skipHoming) moveTo(10, true, 10, true, 5, true, 0, false, 500);
+  }
   reletiveCords = false;
   // delay(1000);
   // moveTo(0, false, -10, true, 0, false, 0, false, 1000);
@@ -141,7 +144,7 @@ printer::selectPath() {
     String name = entry.name();
     name.toLowerCase();
 
-    if (name.endsWith(".gx")) {
+    if (name.endsWith(".gx") || name.endsWith(".gcode") || true) {
       if (count < maxFiles) {
         strncpy(outFiles[count], name.c_str(), 31);
         outFiles[count][31] = '\0';
@@ -197,6 +200,9 @@ printer::print() {
   Serial.println(lineCount);
 
   for (int l = 0; l < lineCount; l++) {
+    String line = sdc.readLine(path,  l);
+    if (line == "; EXECUTABLE_BLOCK_END") break;
+
     float percent = l / lineCount * 100;
     lcd.setCursor(0, 0);
     lcd.print("Printing ");
@@ -205,7 +211,7 @@ printer::print() {
     Serial.print(percent);
     Serial.print("%");
 
-    if (l != 1) executeGCline(path, l);  //the second line in gcode files is a preview image
+    if (l != 1) executeGCline(path, l);
     delay(5);
   }
   moveToHome();
