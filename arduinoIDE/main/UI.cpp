@@ -7,7 +7,7 @@
 LiquidCrystal_I2C lcd(0x27, 16, 2);
 UI::UI() {}
 
-const String functions[] = {"Print: [,]slt", "Home: [,]slt", "Move axis:[,]slt"};
+const String functions[] = {"Print: [,]slt", "Home: [,]slt", "Move axis:[,]slt", "Hotend: [,]slt"};
 
 UI::begin() {
   lcd.init();

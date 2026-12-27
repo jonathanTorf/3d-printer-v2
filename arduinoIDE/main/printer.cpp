@@ -1,3 +1,4 @@
+#include "HardwareSerial.h"
 #include "printer.h"
 #include "sd.h"
 #include "gcodeRead.h"
@@ -20,7 +21,7 @@ const int ms2 = 40;
 const int ms3 = 41;
 
 const bool skipHoming = false;
-const bool disableHotEnd = true;
+const bool disableHotEnd = false;
 bool printing = true;
 
 sdCard sdc(53);
@@ -88,15 +89,17 @@ printer::selectFunction() {
   }
   Serial.println("jStick pressed");
   switch (func) {
-    case 0:
+    case 0: {
       lcd.setCursor(0, 0);
       lcd.print("[<]ext [>]pnt");
       selectPath();
       break;
-    case 1:
+    }
+    case 1: {
       moveToHome();
       break;
-    case 2:
+    }
+    case 2: {
       lcd.setCursor(0, 0);
       lcd.print("Select axsis:");
       String axis[] = { "X: [>]slt [<]ext", "Y: [>]slt [<]ext", "Z: [>]slt [<]ext", "E: [>]slt [<]ext" };
@@ -108,9 +111,30 @@ printer::selectFunction() {
       if (axisIndex == 0) moveTo(10, true, 10, false, 10, false, 10, false, 1000);
       if (axisIndex == 1) moveTo(10, false, 10, true, 10, false, 10, false, 1000);
       if (axisIndex == 2) moveTo(10, false, 10, false, 10, true, 10, false, 1000);
-      if (axisIndex == 3) moveTo(10, false, 10, false, 10, false, 10, true, 1000);
+      if (axisIndex == 3) moveTo(10, false, 10, false, 10, false, 10, true, 500);
       break;
+    }
+    case 3: {
+      Serial.println("Heating selected");
+      int temp = 200;
+      while (jStick.getDirX() != 1) {
+        temp += jStick.getDirY() * 10;
+        if (temp < 0) temp = 0;
+        ui.printB("Heat to: ");
+        lcd.print(temp);
+        while (jStick.getDirY() != 0) delay(50);
+        while (jStick.getDirY() == 0) {
+          if (jStick.getDirX() == 1) break;
+          delay(50);
+        }
+      }
+      Serial.println("Temp selected");
+      HE.waitForTemp(temp);
+      break;
+    }
   }
+  Serial.print("Function done: ");
+  Serial.println(func);
 }
 
 printer::selectPath() {

@@ -85,7 +85,10 @@ void hotend::updatePID(int sp) {
 }
 
 void hotend::waitForTemp(int temp) {
-  if (disableHotEnd) return;
+  if (disableHotEnd) {
+    Serial.println("Hotend disabled");
+    return;
+  }
   float currantTemp = getTemp();
   int lastTemp = 0;
 
