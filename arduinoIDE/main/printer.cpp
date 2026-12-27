@@ -200,9 +200,6 @@ printer::print() {
   Serial.println(lineCount);
 
   for (int l = 0; l < lineCount; l++) {
-    String line = sdc.readLine(path,  l);
-    if (line == "; EXECUTABLE_BLOCK_END") break;
-
     float percent = l / lineCount * 100;
     lcd.setCursor(0, 0);
     lcd.print("Printing ");
@@ -211,10 +208,10 @@ printer::print() {
     Serial.print(percent);
     Serial.print("%");
 
-    if (l != 1) executeGCline(path, l);
+    executeGCline(path, l);
     delay(5);
   }
-  moveToHome();
+  moveToHome("XY");
   lcd.setCursor(0, 0);
   lcd.print("Printing 100.00%");
   Serial.println("Finished printing");

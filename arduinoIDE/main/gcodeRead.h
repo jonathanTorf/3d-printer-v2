@@ -78,6 +78,11 @@ void executeGCline(const char* path, int lineNum) {
   Serial.print(line);
   Serial.print("'' as line: ");
   Serial.println(lineNum + 1);
+  if (line == "; EXECUTABLE_BLOCK_END") {
+    printing = false;
+    Serial.println("Print cancelled from gcode");
+    return;
+  }
 
   //remove commants.
   int bracketPos = line.indexOf("(");
