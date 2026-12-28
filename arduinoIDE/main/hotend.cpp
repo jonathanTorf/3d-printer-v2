@@ -33,8 +33,9 @@ float hotend::getTemp() {
     return temperatureC;
 }
 
-void hotend::updatePID(int sp) {
+void hotend::updatePID(int sp = -1) {
   if (disableHotEnd) return;
+  if (sp == -1) sp = targetTemp;
   float currantTime = millis() / 1000.0;
   float currantTemp = getTemp();
   float error = sp - currantTemp;
@@ -59,8 +60,10 @@ void hotend::updatePID(int sp) {
       out = constrain(out, 0, 255);
       // analogWrite(hotendPin, out);
       int time = out * 5;
-      digitalWrite(hotendPin, HIGH);
-      delay(time);
+      if (time > 0) {
+        digitalWrite(hotendPin, HIGH);
+        delay(time);
+      }
       digitalWrite(hotendPin, LOW);
       delay(255 * 5 - time);
   }
@@ -85,6 +88,7 @@ void hotend::updatePID(int sp) {
 }
 
 void hotend::waitForTemp(int temp) {
+  targetTemp = temp;
   if (disableHotEnd) {
     Serial.println("Hotend disabled");
     return;
@@ -97,7 +101,7 @@ void hotend::waitForTemp(int temp) {
   for (int i = 0; i < 1; i++) { //repeat twise to account for the overshoot and end on a more stable state
     while (true) {
       currantTemp = getTemp();
-      if (temp <= 0 && currantTemp <= 30) break;
+      if (temp <= 0 && currantTemp <= 50) break;
       if ((int)currantTemp == (int)lastTemp && ((int)currantTemp == (int)temp - 1 || (int)currantTemp == (int)temp)) break;
       updatePID(temp);
       lastTemp = currantTemp;
@@ -114,4 +118,8 @@ void hotend::waitForTemp(int temp) {
   Serial.print(temp);
   Serial.print(", currant: ");
   Serial.println(currantTemp);
+}
+
+void hotend::checkDif(int dif) {
+  if (getTemp() < targetTemp - dif) waitForTemp(targetTemp);
 }

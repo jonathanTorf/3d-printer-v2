@@ -30,6 +30,7 @@ extern const int lsx;
 extern const int lsy;
 extern const int lsz;
 extern const bool skipHoming;
+extern const bool disableExtroder;
 
 bool reletiveCords = true;
 bool reletiveCordsEx = false;
@@ -141,6 +142,7 @@ void moveTo(float xPos, bool moveX, float yPos, bool moveY, float zPos, bool mov
   if (moveE) {
     Serial.print(" E: ");
     Serial.print(ePos);
+    if (disableExtroder) Serial.print(" (Extruder disabled) ");
   }
   Serial.print(" At feedrate: ");
   Serial.print(F);
@@ -171,11 +173,11 @@ void moveTo(float xPos, bool moveX, float yPos, bool moveY, float zPos, bool mov
   }
 
   if (reletiveCordsEx) {
-    if (moveE) positions[3] = ePos * stmme + stepperE.currentPosition();
+    if (moveE && !disableExtroder) positions[3] = ePos * stmme + stepperE.currentPosition();
       else positions[3] = stepperE.currentPosition();
   }
   else {
-    if (moveE) positions[3] = ePos * stmme;
+    if (moveE && !disableExtroder) positions[3] = ePos * stmme;
       else positions[3] = stepperE.currentPosition();
   }
 

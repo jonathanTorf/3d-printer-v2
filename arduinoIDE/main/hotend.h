@@ -18,8 +18,9 @@ class hotend {
     
     hotend(int hep, int tp);
     float getTemp();
-    void updatePID(int sp);
+    void updatePID(int sp = -1);
     void waitForTemp(int temp);
+    void checkDif(int dif);
 };
 
 #endif

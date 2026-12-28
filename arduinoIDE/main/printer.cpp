@@ -22,6 +22,7 @@ const int ms3 = 41;
 
 const bool skipHoming = false;
 const bool disableHotEnd = false;
+const bool disableExtroder = false;
 bool printing = true;
 
 sdCard sdc(53);
@@ -234,6 +235,7 @@ printer::print() {
     Serial.print("%");
 
     executeGCline(path, l);
+    // if (HE.getTemp() < targetTemp - 20) HE.waitForTemp(targetTemp);
     delay(5);
   }
   moveToHome("XY");

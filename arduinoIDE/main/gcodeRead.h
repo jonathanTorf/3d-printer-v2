@@ -107,7 +107,10 @@ void executeGCline(const char* path, int lineNum) {
       //move
       case 0:
       case 1:
+        HE.updatePID();
+        HE.checkDif(20);
         gcMove(line, g);
+        // if (HE.getTemp() < targetTemp - 20) HE.waitForTemp();
         break;
 
       //set position
