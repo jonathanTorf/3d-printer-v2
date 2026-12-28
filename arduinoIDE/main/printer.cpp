@@ -125,6 +125,7 @@ printer::selectFunction() {
         while (jStick.getDirY() != 0) delay(50);
         while (jStick.getDirY() == 0) {
           if (jStick.getDirX() == 1) break;
+          if (jStick.getDirX() == -1) return;
           delay(50);
         }
       }
