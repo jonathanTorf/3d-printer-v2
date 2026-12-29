@@ -134,19 +134,25 @@ printer::selectFunction() {
     }
     case 5: {
       Serial.println("HE test selected");
+      reletiveCordsEx = true;
       int temp = ui.selectInt(220, 0, 250, 10, "Heat to: ");
       if (temp == NULL) break;
       while (true) {
         HE.waitForTemp(temp);
-        moveTo(0, false, 0, false, 0, false, 25, true, 250);
+        delay(200);
+        moveTo(0, false, 0, false, 0, false, 20, true, 250);
+        delay(200);
         Serial.println("Awaiting command");
         while (true) {
           if (jStick.getDirX() == 1) break;
-          if (jStick.getDirX() == -1) return;
+          if (jStick.getDirX() == -1) {
+            Serial.println("Testing stopped");
+            HE.waitForTemp(0);
+            return;
+          }
           delay(50);
         }
       }
-      HE.waitForTemp(0);
     }
   }
   Serial.print("Function done: ");

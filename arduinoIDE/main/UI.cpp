@@ -73,7 +73,10 @@ int UI::selectInt(int start, int min, int max, int m, char* msg) {
         while (jStick.getDirY() != 0) delay(50);
         while (jStick.getDirY() == 0) {
           if (jStick.getDirX() == 1) break;
-          if (jStick.getDirX() == -1) return NULL;
+          if (jStick.getDirX() == -1) {
+            Serial.println("Exiting selectInt function");
+            return NULL;
+          }
           delay(50);
         }
       }
