@@ -7,7 +7,7 @@
 LiquidCrystal_I2C lcd(0x27, 16, 2);
 UI::UI() {}
 
-const String functions[] = {"Print: [,]slt", "Home: [,]slt", "Move axis:[,]slt", "Hotend: [,]slt", "Unload: [,]slt"};
+const String functions[] = {"Print: [,]slt", "Home: [,]slt", "Move axis:[,]slt", "Hotend: [,]slt", "Unload: [,]slt", "Test EX: [,]slt"};
 
 UI::begin() {
   lcd.init();
@@ -77,6 +77,7 @@ int UI::selectInt(int start, int min, int max, int m, char* msg) {
           delay(50);
         }
       }
+  return val;
 }
 
 UI::printB(char* text) {

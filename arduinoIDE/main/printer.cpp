@@ -112,7 +112,7 @@ printer::selectFunction() {
       if (axisIndex == 0) moveTo(10, true, 10, false, 10, false, 10, false, 1000);
       if (axisIndex == 1) moveTo(10, false, 10, true, 10, false, 10, false, 1000);
       if (axisIndex == 2) moveTo(10, false, 10, false, 10, true, 10, false, 1000);
-      if (axisIndex == 3) moveTo(10, false, 10, false, 10, false, 10, true, 500);
+      if (axisIndex == 3) moveTo(10, false, 10, false, 10, false, 10, true, 250);
       break;
     }
     case 3: {
@@ -125,10 +125,27 @@ printer::selectFunction() {
     }
     case 4: {
       Serial.println("Unload selected");
-      int temp = ui.selectInt(200, 0, 250, 10, "Heat to: ");
+      int temp = ui.selectInt(220, 0, 250, 10, "Heat to: ");
       if (temp == NULL) break;
       HE.waitForTemp(temp);
-      moveTo(0, false, 0, false, 0, false, -100, true, 200);
+      delay(1000);
+      moveTo(0, false, 0, false, 0, false, -125, true, 1000);
+      HE.waitForTemp(0);
+    }
+    case 5: {
+      Serial.println("HE test selected");
+      int temp = ui.selectInt(220, 0, 250, 10, "Heat to: ");
+      if (temp == NULL) break;
+      while (true) {
+        HE.waitForTemp(temp);
+        moveTo(0, false, 0, false, 0, false, 25, true, 250);
+        Serial.println("Awaiting command");
+        while (true) {
+          if (jStick.getDirX() == 1) break;
+          if (jStick.getDirX() == -1) return;
+          delay(50);
+        }
+      }
       HE.waitForTemp(0);
     }
   }
