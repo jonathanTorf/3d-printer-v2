@@ -117,22 +117,19 @@ printer::selectFunction() {
     }
     case 3: {
       Serial.println("Heating selected");
-      int temp = 200;
-      while (jStick.getDirX() != 1) {
-        temp += jStick.getDirY() * 10;
-        if (temp < 0) temp = 0;
-        ui.printB("Heat to: ");
-        lcd.print(temp);
-        while (jStick.getDirY() != 0) delay(50);
-        while (jStick.getDirY() == 0) {
-          if (jStick.getDirX() == 1) break;
-          if (jStick.getDirX() == -1) return;
-          delay(50);
-        }
-      }
+      int temp = ui.selectInt(200, 0, 250, 10, "Heat to: ");
+      if (temp == NULL) break;
       Serial.println("Temp selected");
       HE.waitForTemp(temp);
       break;
+    }
+    case 4: {
+      Serial.println("Unload selected");
+      int temp = ui.selectInt(200, 0, 250, 10, "Heat to: ");
+      if (temp == NULL) break;
+      HE.waitForTemp(temp);
+      moveTo(0, false, 0, false, 0, false, -100, true, 200);
+      HE.waitForTemp(0);
     }
   }
   Serial.print("Function done: ");

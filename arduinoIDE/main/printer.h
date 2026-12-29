@@ -3,7 +3,7 @@
 
 class printer {
   private:
-    const int funcAmt = 3;
+    const int funcAmt = 4;
     const char* path = "TC.gx";
     bool printing = true;
 

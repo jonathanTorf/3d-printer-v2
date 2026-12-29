@@ -7,7 +7,7 @@
 LiquidCrystal_I2C lcd(0x27, 16, 2);
 UI::UI() {}
 
-const String functions[] = {"Print: [,]slt", "Home: [,]slt", "Move axis:[,]slt", "Hotend: [,]slt"};
+const String functions[] = {"Print: [,]slt", "Home: [,]slt", "Move axis:[,]slt", "Hotend: [,]slt", "Unload: [,]slt"};
 
 UI::begin() {
   lcd.init();
@@ -61,6 +61,22 @@ int UI::selectFrom(String *options, int totalOptions, bool verticalSelect = true
         }
         delay(50);
     }
+}
+
+int UI::selectInt(int start, int min, int max, int m, char* msg) {
+  int val = start;
+  while (jStick.getDirX() != 1) {
+        val += jStick.getDirY() * 10;
+        if (val < 0) val = 0;
+        printB(msg);
+        lcd.print(val);
+        while (jStick.getDirY() != 0) delay(50);
+        while (jStick.getDirY() == 0) {
+          if (jStick.getDirX() == 1) break;
+          if (jStick.getDirX() == -1) return NULL;
+          delay(50);
+        }
+      }
 }
 
 UI::printB(char* text) {
