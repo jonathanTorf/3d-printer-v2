@@ -140,7 +140,7 @@ printer::selectFunction() {
       while (true) {
         HE.waitForTemp(temp);
         delay(200);
-        moveTo(0, false, 0, false, 0, false, 20, true, 250);
+        moveTo(20, false, 20, false, 0, false, 20, true, 60);
         delay(200);
         Serial.println("Awaiting command");
         while (true) {

@@ -196,7 +196,8 @@ void moveTo(float xPos, bool moveX, float yPos, bool moveY, float zPos, bool mov
   float dz = abs(stepperZ.targetPosition() - positions[2]);
   float de = abs(stepperE.targetPosition() - positions[3]);
 
-  float dist = sqrt(dx * dx + dy * dy);
+  // float dist = sqrt(dx * dx + dy * dy);
+  float dist = sqrt(dx * dx + dy * dy + dz * dz + de * de);
 
   float totalSpeed = (F / 60.0) * max(stmmx, stmmy);
 
