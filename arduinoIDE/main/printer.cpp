@@ -246,6 +246,7 @@ printer::print() {
   Serial.println(lineCount);
 
   for (int l = 0; l < lineCount; l++) {
+    if (!printing) break;
     float percent = l / lineCount * 100;
     lcd.setCursor(0, 0);
     lcd.print("Printing ");
