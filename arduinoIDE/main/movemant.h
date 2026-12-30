@@ -125,7 +125,7 @@ void moveToHome(String axis = "XYZ") {
 }
 
 void moveTo(float xPos, bool moveX, float yPos, bool moveY, float zPos, bool moveZ, float ePos, bool moveE, float F, bool addDelay = true) {
-  Serial.println("");
+  // Serial.println("");
   Serial.print("Moving to: ");
   if (moveX) {
     Serial.print(" X: ");
@@ -214,6 +214,15 @@ void moveTo(float xPos, bool moveX, float yPos, bool moveY, float zPos, bool mov
 
   stepperZ.moveTo(positions[2]);
   stepperE.moveTo(positions[3]);
+
+  Serial.print("Axis speeds: X: ");
+  Serial.print(speedX);
+  Serial.print(" Y: ");
+  Serial.print(speedY);
+  Serial.print(" Z: ");
+  Serial.print(speedZ);
+  Serial.print(" E: ");
+  Serial.println(speedE);
   while (stepperX.distanceToGo() != 0 || stepperY.distanceToGo() != 0 || stepperZ.distanceToGo() != 0 || stepperE.distanceToGo() != 0) {
     steppers.runSpeedToPosition();
   }
