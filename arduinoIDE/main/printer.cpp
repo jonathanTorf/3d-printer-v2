@@ -52,7 +52,7 @@ printer::begin() {
   digitalWrite(eny, LOW);
   digitalWrite(enz, LOW);
 
-  if (jStick.getDirY() == -1) Serial.println("Initial homeing skiped");
+  if (jStick.getDirY() == -1 || true) Serial.println("Initial homeing skiped");
   else {
     movemantInit();
     delay(2500);
